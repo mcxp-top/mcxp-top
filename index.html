@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="金融专业 431 考研网 - 提供考研资料、真题、经验贴等一站式服务">
+    <title>金融 431 考研网 - MCXP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        /* 导航栏 */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #667eea;
+        }
+        
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+        }
+        
+        /* 头部 */
+        header {
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+        
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* 卡片网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card li:last-child {
+            border-bottom: none;
+        }
+        
+        .card li::before {
+            content: "📚 ";
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+            margin-top: 15px;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 资料区 */
+        .resources {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .resources h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .resource-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .resource-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .resource-item h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .resource-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* 经验贴 */
+        .experience {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .experience h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .post {
+            border-left: 4px solid #667eea;
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .post h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .post .meta {
+            color: #999;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .post p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 联系表单 */
+        .contact-form {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .contact-form h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <ul>
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">431 介绍</a></li>
+            <li><a href="#resources">资料</a></li>
+            <li><a href="#experience">经验贴</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- 头部 -->
+        <header id="home">
+            <h1>🎓 金融 431 考研网</h1>
+            <p>一站式考研资料平台 | 真题 | 笔记 | 经验贴</p>
+            <p style="margin-top: 10px; font-size: 1rem;">mcxp.top</p>
+        </header>
+        
+        <!-- 主要内容 -->
+        <div class="grid">
+            <div class="card">
+                <h2>📖 431 金融学综合</h2>
+                <p>金融学硕士研究生招生考试专业科目，满分 150 分。</p>
+                <ul>
+                    <li>货币银行学</li>
+                    <li>国际金融</li>
+                    <li>公司理财</li>
+                    <li>投资学</li>
+                    <li>商业银行管理</li>
+                </ul>
+                <a href="#about" class="btn">了解详情</a>
+            </div>
+            
+            <div class="card">
+                <h2>📝 历年真题</h2>
+                <p>收录各大名校历年真题及详细解析。</p>
+                <ul>
+                    <li>清华大学</li>
+                    <li>北京大学</li>
+                    <li>复旦大学</li>
+                    <li>上海交通大学</li>
+                    <li>中国人民大学</li>
+                </ul>
+                <a href="#resources" class="btn">获取真题</a>
+            </div>
+            
+            <div class="card">
+                <h2>💡 备考经验</h2>
+                <p>上岸学长学姐分享备考经验和复习规划。</p>
+                <ul>
+                    <li>复习时间规划</li>
+                    <li>资料选择建议</li>
+                    <li>答题技巧分享</li>
+                    <li>心态调整方法</li>
+                    <li>复试准备指南</li>
+                </ul>
+                <a href="#experience" class="btn">阅读经验</a>
+            </div>
+        </div>
+        
+        <!-- 431 介绍 -->
+        <div class="resources" id="about">
+            <h2>📚 431 金融学综合介绍</h2>
+            <div class="resource-grid">
+                <div class="resource-item">
+                    <h3>考试科目</h3>
+                    <p>货币银行学 + 公司理财 + 国际金融</p>
+                </div>
+                <div class="resource-item">
+                    <h3>考试形式</h3>
+                    <p>闭卷笔试，180 分钟，150 分</p>
+                </div>
+                <div class="resource-item">
+                    <h3>参考教材</h3>
+                    <p>黄达《金融学》+ 罗斯《公司理财》</p>
+                </div>
+                <div class="resource-item">
+                    <h3>适用专业</h3>
+                    <p>金融硕士 (MF)、金融学硕士</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">📋 参考书目推荐</h3>
+                <ul style="list-style: disc; padding-left: 20px; color: #666; line-height: 2;">
+                    <li>《金融学》(第三版) - 黄达，中国人民大学出版社</li>
+                    <li>《公司理财》(第 11 版) - 罗斯，机械工业出版社</li>
+                    <li>《国际金融》- 姜波克，复旦大学出版社</li>
+                    <li>《投资学》- 博迪，机械工业出版社 (部分学校要求)</li>
+                    <li>《商业银行管理》- 彼得·罗斯，机械工业出版社 (部分学校要求)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 资料区 -->
+        <div class="resources" id="resources">
+            <h2>📥 考研资料下载</h2>
+            <div class="resource-grid">
+                <div class="resource-item">
+                    <h3>📄 真题合集</h3>
+                    <p>2015-2025 年名校真题</p>
+                    <p style="color: #667eea; font-weight: 600; margin-top: 10px;">📥 点击下载</p>
+                </div>
+                <div class="resource-item">
+                    <h3>📝 核心笔记</h3>
+                    <p>黄达金融学重点整理</p>
+                    <p style="color: #667eea; font-weight: 600; margin-top: 10px;">📥 点击下载</p>
+                </div>
+                <div class="resource-item">
+                    <h3>📊 公式汇总</h3>
+                    <p>公司理财公式大全</p>
+                    <p style="color: #667eea; font-weight: 600; margin-top: 10px;">📥 点击下载</p>
+                </div>
+                <div class="resource-item">
+                    <h3>🎯 模拟试卷</h3>
+                    <p>全真模拟试题 5 套</p>
+                    <p style="color: #667eea; font-weight: 600; margin-top: 10px;">📥 点击下载</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 经验贴 -->
+        <div class="experience" id="experience">
+            <h2>💬 学长学姐经验贴</h2>
+            
+            <div class="post">
+                <h3>🎉 三跨考生 410 分上岸清华经验分享</h3>
+                <div class="meta">作者：李学长 | 录取院校：清华大学 | 分数：410 分</div>
+                <p>本人本科双非，跨专业跨地区考研，最终 410 分上岸清华。主要经验：1) 尽早开始复习，我 3 月份就开始了；2) 黄达金融学至少看 5 遍；3) 真题至少做 3 遍，每道题都要弄懂；4) 公司理财计算题要大量练习...</p>
+            </div>
+            
+            <div class="post">
+                <h3>📚 在职考研 405 分上岸复旦经验</h3>
+                <div class="meta">作者：王学姐 | 录取院校：复旦大学 | 分数：405 分</div>
+                <p>在职备考时间紧张，我的策略是：1) 利用碎片时间，通勤路上听专业课音频；2) 周末集中突破重难点；3) 重点突破黄达和罗斯两本核心教材；4) 真题反复研究，把握出题规律...</p>
+            </div>
+            
+            <div class="post">
+                <h3>🎯 二战考生 420 分上岸交大经验</h3>
+                <div class="meta">作者：张学长 | 录取院校：上海交通大学 | 分数：420 分</div>
+                <p>一战失败后总结教训：1) 不要盲目刷题，要理解知识点；2) 建立知识框架很重要；3) 计算题要总结题型；4) 论述题要关注金融热点。二战调整策略后成功上岸...</p>
+            </div>
+        </div>
+        
+        <!-- 联系表单 -->
+        <div class="contact-form" id="contact">
+            <h2>📬 联系我们</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">
+                有任何问题或建议，欢迎留言！我们会及时回复。
+            </p>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" placeholder="请输入您的邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">留言内容</label>
+                    <textarea id="message" name="message" placeholder="请输入您想咨询的内容..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">提交留言</button>
+            </form>
+        </div>
+        
+        <!-- 页脚 -->
+        <footer>
+            <p>© 2026 金融 431 考研网 | mcxp.top</p>
+            <p>祝各位考生金榜题名，一战成硕！🎓</p>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                联系我们：<a href="mailto:contact@mcxp.top">contact@mcxp.top</a>
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // 表单提交
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            alert(`感谢您的留言，${name}！\n我们会尽快回复您的邮箱：${email}\n\n留言内容：${message}`);
+            this.reset();
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(255, 255, 255, 0.98)';
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
